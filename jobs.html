@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs - TalentHub</title>
+    <meta name="description" content="Manage job postings, track applications, and find the perfect candidates.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
+                    <circle cx="16" cy="12" r="5" fill="white" opacity="0.9" />
+                    <path d="M8 26C8 21 11.5 18 16 18C20.5 18 24 21 24 26" stroke="white" stroke-width="2.5"
+                        opacity="0.9" />
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#f093fb" />
+                            <stop offset="100%" stop-color="#f5576c" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">TalentHub</span>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="candidates.html" class="nav-link">Candidates</a>
+                <a href="jobs.html" class="nav-link active">Jobs</a>
+                <a href="interviews.html" class="nav-link">Interviews</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" />
+                    <path d="M16 16L12.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <input type="text" placeholder="Search jobs..." id="globalSearch">
+            </div>
+
+            <button class="icon-btn notification-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2C7.79086 2 6 3.79086 6 6V9L4 11V13H16V11L14 9V6C14 3.79086 12.2091 2 10 2Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M8 13V14C8 15.1046 8.89543 16 10 16C11.1046 16 12 15.1046 12 14V13" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="notification-dot">5</span>
+            </button>
+
+            <div class="user-menu">
+                <img src="data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f5576c'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Outfit'>HR%3C/text%3E%3C/svg%3E"
+                    alt="User" class="user-avatar">
+                <span class="user-name">HR Manager</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="page-header-section">
+            <div>
+                <h1 class="page-title">Job Postings</h1>
+                <p class="page-subtitle">Create and manage your job listings</p>
+            </div>
+            <button class="btn-primary" id="createJobBtn">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M9 3V15M3 9H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Create Job
+            </button>
+        </div>
+
+        <!-- Job Stats -->
+        <div class="job-stats-grid">
+            <div class="job-stat-card active">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" />
+                        <path d="M12 6V12L16 14" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Active Jobs</div>
+                </div>
+            </div>
+
+            <div class="job-stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21" stroke="white"
+                            stroke-width="2" />
+                        <circle cx="9" cy="7" r="4" stroke="white" stroke-width="2" />
+                        <path
+                            d="M23 21V19C23 17.1362 21.7252 15.5701 20 15.126M16 3.12602C17.7252 3.57006 19 5.13616 19 7C19 8.86384 17.7252 10.4299 16 10.874"
+                            stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">247</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+            </div>
+
+            <div class="job-stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 11L12 14L22 4" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        <path
+                            d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16"
+                            stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Positions Filled</div>
+                </div>
+            </div>
+
+            <div class="job-stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="6" width="18" height="15" rx="2" stroke="white" stroke-width="2" />
+                        <path d="M3 10H21M7 3V6M17 3V6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Avg. Days to Fill</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="jobs-controls">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-status="all">All Jobs (12)</button>
+                <button class="filter-tab" data-status="active">Active (8)</button>
+                <button class="filter-tab" data-status="draft">Draft (2)</button>
+                <button class="filter-tab" data-status="closed">Closed (2)</button>
+            </div>
+
+            <div class="filter-group-inline">
+                <select class="filter-select" id="departmentFilter">
+                    <option value="all">All Departments</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="product">Product</option>
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                </select>
+
+                <select class="filter-select" id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="full-time">Full-time</option>
+                    <option value="part-time">Part-time</option>
+                    <option value="contract">Contract</option>
+                    <option value="remote">Remote</option>
+                </select>
+
+                <select class="filter-select" id="sortFilter">
+                    <option value="recent">Most Recent</option>
+                    <option value="applications">Most Applications</option>
+                    <option value="title">Title (A-Z)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Jobs List -->
+        <div id="jobsContainer" class="jobs-list">
+            <!-- Jobs will be dynamically inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="pagination-btn" id="prevPage" disabled>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Previous
+            </button>
+            <div class="pagination-info">
+                <span id="pageInfo">Page 1 of 2</span>
+            </div>
+            <button class="pagination-btn" id="nextPage">
+                Next
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <script src="jobs.js"></script>
+</body>
+
+</html>

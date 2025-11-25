@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - TalentHub</title>
+    <meta name="description"
+        content="Comprehensive recruitment analytics and insights to optimize your hiring process.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
+                    <circle cx="16" cy="12" r="5" fill="white" opacity="0.9" />
+                    <path d="M8 26C8 21 11.5 18 16 18C20.5 18 24 21 24 26" stroke="white" stroke-width="2.5"
+                        opacity="0.9" />
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#f093fb" />
+                            <stop offset="100%" stop-color="#f5576c" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">TalentHub</span>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="candidates.html" class="nav-link">Candidates</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interviews.html" class="nav-link">Interviews</a>
+                <a href="reports.html" class="nav-link active">Reports</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" />
+                    <path d="M16 16L12.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <input type="text" placeholder="Search reports...">
+            </div>
+
+            <button class="icon-btn notification-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2C7.79086 2 6 3.79086 6 6V9L4 11V13H16V11L14 9V6C14 3.79086 12.2091 2 10 2Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M8 13V14C8 15.1046 8.89543 16 10 16C11.1046 16 12 15.1046 12 14V13" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="notification-dot">5</span>
+            </button>
+
+            <div class="user-menu">
+                <img src="data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f5576c'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Outfit'>HR%3C/text%3E%3C/svg%3E"
+                    alt="User" class="user-avatar">
+                <span class="user-name">HR Manager</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="page-header-section">
+            <div>
+                <h1 class="page-title">Recruitment Analytics</h1>
+                <p class="page-subtitle">Insights and metrics to optimize your hiring process</p>
+            </div>
+            <div class="header-actions-group">
+                <select class="filter-select" id="periodFilter">
+                    <option value="week">Last 7 Days</option>
+                    <option value="month" selected>Last 30 Days</option>
+                    <option value="quarter">Last 90 Days</option>
+                    <option value="year">Last Year</option>
+                </select>
+                <button class="btn-primary" id="exportReportBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path
+                            d="M16 11V14.6C16 15.0418 15.8244 15.4659 15.5118 15.7785C15.1993 16.0911 14.7752 16.2667 14.3333 16.2667H3.66667C3.22464 16.2667 2.80072 16.0911 2.48816 15.7785C2.17559 15.4659 2 15.0418 2 14.6V11"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M5 7L9 11L13 7M9 11V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Export Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M16 21V19C16 16.7909 14.2091 15 12 15H5C2.79086 15 1 16.7909 1 19V21"
+                                stroke="white" stroke-width="2" />
+                            <circle cx="8.5" cy="7" r="4" stroke="white" stroke-width="2" />
+                            <path d="M20 8V14M17 11H23" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="metric-trend positive">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 10L8 4L14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        +12%
+                    </div>
+                </div>
+                <div class="metric-value">247</div>
+                <div class="metric-label">Total Candidates</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" />
+                            <path d="M12 6V12L16 14" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="metric-trend negative">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 6L8 12L14 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        -8%
+                    </div>
+                </div>
+                <div class="metric-value">24 days</div>
+                <div class="metric-label">Avg. Time to Hire</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 11L12 14L22 4" stroke="white" stroke-width="2" stroke-linecap="round" />
+                            <path
+                                d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16"
+                                stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="metric-trend positive">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 10L8 4L14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        +18%
+                    </div>
+                </div>
+                <div class="metric-value">68%</div>
+                <div class="metric-label">Offer Acceptance Rate</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="6" width="18" height="15" rx="2" stroke="white" stroke-width="2" />
+                            <path d="M8 11H16M8 15H12" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="metric-trend positive">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 10L8 4L14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        +5%
+                    </div>
+                </div>
+                <div class="metric-value">12</div>
+                <div class="metric-label">Active Job Postings</div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-card large">
+                <div class="chart-header">
+                    <h3>Hiring Funnel</h3>
+                    <select class="chart-filter">
+                        <option>All Positions</option>
+                        <option>Engineering</option>
+                        <option>Product</option>
+                        <option>Design</option>
+                    </select>
+                </div>
+                <canvas id="funnelChart" class="chart-canvas"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Applications Over Time</h3>
+                </div>
+                <canvas id="applicationsChart" class="chart-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Source Effectiveness -->
+        <div class="reports-section">
+            <div class="section-header">
+                <h2>Source Effectiveness</h2>
+                <p class="section-subtitle">Where your best candidates come from</p>
+            </div>
+
+            <div class="source-grid">
+                <div class="source-card">
+                    <div class="source-header">
+                        <div class="source-icon linkedin">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <rect width="20" height="20" rx="4" fill="currentColor" />
+                                <path
+                                    d="M6 8V14M6 6V6.5M10 10V14M10 10C10 8.89543 10.8954 8 12 8C13.1046 8 14 8.89543 14 10V14"
+                                    stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h4>LinkedIn</h4>
+                    </div>
+                    <div class="source-stats">
+                        <div class="source-stat">
+                            <span class="stat-value">124</span>
+                            <span class="stat-label">Applications</span>
+                        </div>
+                        <div class="source-stat">
+                            <span class="stat-value">42</span>
+                            <span class="stat-label">Interviews</span>
+                        </div>
+                        <div class="source-stat">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Hires</span>
+                        </div>
+                    </div>
+                    <div class="source-conversion">
+                        <div class="conversion-bar">
+                            <div class="conversion-fill" style="width: 34%; background: #0077b5;"></div>
+                        </div>
+                        <span class="conversion-rate">34% conversion</span>
+                    </div>
+                </div>
+
+                <div class="source-card">
+                    <div class="source-header">
+                        <div class="source-icon indeed">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="9" fill="currentColor" />
+                                <path d="M10 5V15M7 8L10 5L13 8" stroke="white" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h4>Indeed</h4>
+                    </div>
+                    <div class="source-stats">
+                        <div class="source-stat">
+                            <span class="stat-value">86</span>
+                            <span class="stat-label">Applications</span>
+                        </div>
+                        <div class="source-stat">
+                            <span class="stat-value">28</span>
+                            <span class="stat-label">Interviews</span>
+                        </div>
+                        <div class="source-stat">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Hires</span>
+                        </div>
+                    </div>
+                    <div class="source-conversion">
+                        <div class="conversion-bar">
+                            <div class="conversion-fill" style="width: 33%; background: #2164f3;"></div>
+                        </div>
+                        <span class="conversion-rate">33% conversion</span>
+                    </div>
+                </div>
+
+                <div class="source-card">
+                    <div class="source-header">
+                        <div class="source-icon referral">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="9" fill="currentColor" />
+                                <path d="M7 10L9 12L13 8" stroke="white" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h4>Referrals</h4>
+                    </div>
+                    <div class="source-stats">
+                        <div class="source-stat">
+                            <span class="stat-value">37</span>
+                            <span class="stat-label">Applications</span>
+                        </div>
+                        <div class="source-stat">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Interviews</span>
+                        </div>
+                        <div class="source-stat">
+                            <span class="stat-value">11</span>
+                            <span class="stat-label">Hires</span>
+                        </div>
+                    </div>
+                    <div class="source-conversion">
+                        <div class="conversion-bar">
+                            <div class="conversion-fill" style="width: 65%; background: #43e97b;"></div>
+                        </div>
+                        <span class="conversion-rate">65% conversion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Department Performance -->
+        <div class="reports-section">
+            <div class="section-header">
+                <h2>Department Performance</h2>
+                <p class="section-subtitle">Hiring metrics by department</p>
+            </div>
+
+            <div class="performance-table">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Open Positions</th>
+                            <th>Applications</th>
+                            <th>Interviews</th>
+                            <th>Offers</th>
+                            <th>Avg. Time to Hire</th>
+                            <th>Success Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performanceTableBody">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Diversity Metrics -->
+        <div class="reports-section">
+            <div class="section-header">
+                <h2>Diversity & Inclusion</h2>
+                <p class="section-subtitle">Track diversity across your hiring pipeline</p>
+            </div>
+
+            <div class="diversity-grid">
+                <div class="diversity-card">
+                    <h4>Gender Distribution</h4>
+                    <canvas id="genderChart" class="diversity-chart"></canvas>
+                    <div class="diversity-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #f093fb;"></span>
+                            <span>Female: 48%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #4facfe;"></span>
+                            <span>Male: 50%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #43e97b;"></span>
+                            <span>Other: 2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diversity-card">
+                    <h4>Experience Level</h4>
+                    <canvas id="experienceChart" class="diversity-chart"></canvas>
+                    <div class="diversity-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #fa709a;"></span>
+                            <span>Entry: 22%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #f093fb;"></span>
+                            <span>Mid: 45%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #4facfe;"></span>
+                            <span>Senior: 33%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="reports.js"></script>
+</body>
+
+</html>
